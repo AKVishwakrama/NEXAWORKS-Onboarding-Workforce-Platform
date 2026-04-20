@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --bg:          #f8fafc;
-    --bg-card:     #ffffff;
+    --bg:          #cbdef0;
+    --bg-card:     #f4ecec;
     --bg-sidebar:  #1e1b4b;
     --text:        #0f172a;
     --text-muted:  #64748b;
@@ -125,14 +125,12 @@
   }
 }
 
-/* Progress ring */
 .progress-ring circle {
   fill: transparent;
   stroke-linecap: round;
   transition: stroke-dashoffset 0.8s ease-in-out;
 }
 
-/* Risk score colors */
 .risk-critical { color: #ef4444; }
 .risk-high     { color: #f97316; }
 .risk-medium   { color: #f59e0b; }

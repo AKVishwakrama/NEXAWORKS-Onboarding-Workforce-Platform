@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
 import EmployeeDashboard from './pages/EmployeeDashboard';
 import HRDashboard from './pages/HRDashboard';
@@ -19,7 +20,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 
 function RootRedirect() {
   const { user } = useAuth();
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/landing" replace />;
   return <Navigate to={`/${user.role}/dashboard`} replace />;
 }
 
@@ -38,6 +39,7 @@ export default function App() {
           />
           <Routes>
             <Route path="/" element={<RootRedirect />} />
+            <Route path="/landing" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/employee/dashboard" element={
               <ProtectedRoute allowedRoles={['employee']}>

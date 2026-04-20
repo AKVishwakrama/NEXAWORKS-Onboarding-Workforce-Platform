@@ -36,6 +36,8 @@ export function AuthProvider({ children }) {
     localStorage.clear();
     setUser(null);
     toast.success('Logged out successfully');
+    // Redirect to new landing page
+    window.location.href = '/landing';
   };
 
   const refreshUser = async () => {

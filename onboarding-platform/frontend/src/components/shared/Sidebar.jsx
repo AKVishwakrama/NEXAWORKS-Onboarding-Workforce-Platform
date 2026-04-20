@@ -67,7 +67,9 @@ export default function Sidebar({ links, activeTab, onTabChange, notifications =
           {dark ? <Sun size={17} /> : <Moon size={17} />}
           <span>{dark ? 'Light Mode' : 'Dark Mode'}</span>
         </button>
-        <button onClick={logout} className="sidebar-link w-full hover:!bg-red-500/20 hover:!text-red-300">
+        <button onClick={() => {
+          logout();
+        }} className="sidebar-link w-full hover:!bg-red-500/20 hover:!text-red-300">
           <LogOut size={17} />
           <span>Sign Out</span>
         </button>
